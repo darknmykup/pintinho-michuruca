@@ -14,7 +14,7 @@ var MEMBERS = [
   {name:"Fax",          role:"Gordinho Lindo", h:200},
   {name:"Bonitinho",    role:"Come gringa",          h:320},
   {name:"André",        role:"UminekoLandia CO-FOUNDER",     h:222},
-  {name:"Islamico",     role:"CEO dos pandas",     h:165},
+  {name:"Islamico",     role:"CEO dos pandas ",     h:165},
   {name:"Jiren",        role:"MAVI SAMA",      h:262},
   {name:"Arthur",       role:"Membro oficial",     h:95},
   {name:"Noda",         role:"Membro oficial",     h:28},
@@ -275,4 +275,56 @@ audio.addEventListener("ended", function(){
 seek.addEventListener("input", function(){
   if(audio.duration) audio.currentTime = (seek.value / 100) * audio.duration;
 });
+})();
+
+
+/* ============================================================
+   NATAL (temporário) — só decoração: neve, luzes e contagem.
+   Ativo de 1º/dez a 7/jan; fora disso o site volta ao normal.
+   Pra remover de vez: apague este bloco, o bloco NATAL do
+   style.css e as inserções NATAL do index.html.
+   ============================================================ */
+(function(){
+  var now=new Date(), m=now.getMonth(), d=now.getDate();
+  var active=(m===11)||(m===0&&d<=7);
+  if(!active) return;
+  document.body.classList.add("festas");
+
+  /* luzes */
+  var lights=document.getElementById("xmasLights");
+  if(lights){ var n=Math.max(18,Math.floor(innerWidth/46));
+    for(var i=0;i<n;i++) lights.appendChild(document.createElement("i")); }
+
+  /* contagem regressiva: Natal, depois Ano Novo */
+  var pill=document.getElementById("xmasPill"), label=document.getElementById("xmasCountdown");
+  function tick(){
+    var t=new Date(), y=t.getFullYear();
+    var xmas=new Date(y,11,25), anoNovo=new Date(y+1,0,1);
+    var alvo, nome;
+    if(t<xmas){alvo=xmas;nome="pro Natal 🎄";}
+    else if(t<anoNovo){alvo=anoNovo;nome="pro Ano Novo 🎆";}
+    else { if(pill) pill.hidden=true; return; }
+    var diff=alvo-t, dias=Math.floor(diff/864e5), h=Math.floor(diff/36e5)%24, min=Math.floor(diff/6e4)%60;
+    if(label) label.textContent=(dias>0?("Faltam "+dias+"d "+h+"h "):("Faltam "+h+"h "+min+"m "))+nome;
+    if(pill) pill.hidden=false;
+  }
+  tick(); setInterval(tick,30000);
+
+  /* neve */
+  var cv=document.getElementById("snow"); if(!cv) return;
+  var ctx=cv.getContext("2d"), W,H,flakes=[];
+  var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function resize(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
+  resize(); addEventListener("resize",resize);
+  var N=reduced?0:Math.min(160,Math.floor(innerWidth/9));
+  for(var j=0;j<N;j++) flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*2.6,s:.4+Math.random()*1.1,ph:Math.random()*6.28,sw:.3+Math.random()*.9});
+  (function snow(t){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle="rgba(255,255,255,.92)"; ctx.beginPath();
+    flakes.forEach(function(f){
+      f.y+=f.s; f.x+=Math.sin(t/900+f.ph)*f.sw*.4;
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}
+      ctx.moveTo(f.x+f.r,f.y); ctx.arc(f.x,f.y,f.r,0,6.29);
+    });
+    ctx.fill(); requestAnimationFrame(snow);
+  })(0);
 })();

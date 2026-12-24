@@ -1604,3 +1604,32 @@ footer {
     transform: none
   }
 }
+
+/* ============================================================
+   NATAL (temporário) — só decoração.
+   Ativo de 1º/dez a 7/jan via body.festas (script.js).
+   Pra remover de vez: apague este bloco, o bloco NATAL do
+   script.js e as inserções NATAL do index.html.
+   ============================================================ */
+#snow{position:fixed;inset:0;z-index:240;pointer-events:none;opacity:0;transition:opacity 1.2s}
+body.festas #snow{opacity:1}
+.xmas-lights{position:fixed;top:0;left:0;right:0;height:34px;z-index:260;pointer-events:none;display:none;justify-content:space-around}
+body.festas .xmas-lights{display:flex}
+.xmas-lights i{width:9px;height:9px;border-radius:50%;margin-top:14px;position:relative;animation:xmasBlink 1.1s infinite alternate}
+.xmas-lights i::before{content:"";position:absolute;left:50%;top:-14px;width:1px;height:14px;background:rgba(255,255,255,.35)}
+.xmas-lights i:nth-child(4n+1){background:#ff4d4d;box-shadow:0 0 14px 4px rgba(255,77,77,.75)}
+.xmas-lights i:nth-child(4n+2){background:#ffd24d;box-shadow:0 0 14px 4px rgba(255,210,77,.75);animation-delay:.25s}
+.xmas-lights i:nth-child(4n+3){background:#5dff8f;box-shadow:0 0 14px 4px rgba(93,255,143,.7);animation-delay:.5s}
+.xmas-lights i:nth-child(4n+4){background:#5dc8ff;box-shadow:0 0 14px 4px rgba(93,200,255,.7);animation-delay:.75s}
+@keyframes xmasBlink{from{filter:brightness(.55)}to{filter:brightness(1.35)}}
+.xmas-pill{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:270;background:linear-gradient(135deg,#7a1020,#14532d);color:#fff7e0;border:1px solid rgba(255,210,77,.65);border-radius:999px;padding:9px 18px;font-family:var(--font-m);font-size:.82rem;font-weight:700;letter-spacing:.04em;box-shadow:0 10px 34px rgba(0,0,0,.55),0 0 22px rgba(255,210,77,.28);white-space:nowrap;animation:xmasFloat 3.2s ease-in-out infinite}
+@keyframes xmasFloat{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
+body.festas{--acid:#ffd24d;--gold:#ffdf7e;--red:#ff5d5d}
+body.festas .hero-kicker{border-color:rgba(255,210,77,.6);box-shadow:0 0 18px rgba(255,210,77,.22)}
+body.festas .emblem-zone::after{content:"🎅";position:absolute;top:-34px;right:6%;font-size:clamp(2.4rem,6vw,4rem);transform:rotate(16deg);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));animation:xmasHat 3s ease-in-out infinite;z-index:3}
+@keyframes xmasHat{0%,100%{transform:rotate(12deg) translateY(0)}50%{transform:rotate(20deg) translateY(-6px)}}
+body.festas .card,body.festas .scoreboard,body.festas .player{border-image:repeating-linear-gradient(45deg,#c81e3a 0 14px,#fff7e0 14px 28px,#14532d 28px 42px,#fff7e0 42px 56px) 1}
+body.festas .marquee{background:linear-gradient(90deg,#7a1020,#14532d,#7a1020)}
+body.festas .btn-acid{box-shadow:0 0 22px rgba(255,210,77,.4)}
+body.festas ::selection{background:#c81e3a;color:#fff7e0}
+@media (prefers-reduced-motion:reduce){.xmas-lights i,.xmas-pill,body.festas .emblem-zone::after{animation:none}}
