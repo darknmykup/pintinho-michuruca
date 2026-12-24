@@ -1633,3 +1633,41 @@ body.festas .marquee{background:linear-gradient(90deg,#7a1020,#14532d,#7a1020)}
 body.festas .btn-acid{box-shadow:0 0 22px rgba(255,210,77,.4)}
 body.festas ::selection{background:#c81e3a;color:#fff7e0}
 @media (prefers-reduced-motion:reduce){.xmas-lights i,.xmas-pill,body.festas .emblem-zone::after{animation:none}}
+
+/* ===== NATAL EXTRA (temporário): gorros e enfeites ===== */
+body.festas .member .ava{position:relative;overflow:visible}
+body.festas .member .ava::after{content:"🎅";position:absolute;top:-24px;right:-16px;font-size:1.65rem;transform:rotate(18deg);filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));z-index:2}
+body.festas .member:nth-child(even) .ava::after{transform:rotate(-14deg);right:auto;left:-16px}
+body.festas .member{position:relative}
+body.festas .member::before{content:"🔔";position:absolute;top:10px;right:12px;font-size:.95rem;opacity:.9;animation:xmasSwing 2.4s ease-in-out infinite;transform-origin:top center}
+body.festas .brand{position:relative}
+body.festas .brand::after{content:"🎅";position:absolute;top:-20px;left:16px;font-size:1.35rem;transform:rotate(-16deg);z-index:2}
+body.festas .crest{position:relative}
+body.festas .scoreboard .crest::after,body.festas .team .crest::after{content:"🎅";position:absolute;top:-26px;right:-8px;font-size:2rem;transform:rotate(16deg);z-index:2}
+body.festas .card{position:relative}
+body.festas .card::after{content:"🎄";position:absolute;top:12px;right:14px;font-size:1.3rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+body.festas .card:nth-child(2)::after{content:"🎁"}
+body.festas .card:nth-child(3)::after{content:"⭐"}
+body.festas .card:nth-child(4)::after{content:"🦌"}
+body.festas .sec-tag::before{content:"🎄 "}
+body.festas .sec-tag::after{content:" 🎄"}
+body.festas .hero h1{text-shadow:0 0 26px rgba(255,210,77,.35),0 4px 0 rgba(122,16,32,.55)}
+body.festas .emblem-ring{box-shadow:0 0 0 6px rgba(20,83,45,.85),0 0 34px rgba(93,255,143,.45),inset 0 0 24px rgba(255,210,77,.35)}
+.xmas-tree{position:fixed;left:14px;bottom:12px;z-index:255;font-size:3.4rem;line-height:1;pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6));animation:xmasTreeGlow 2.2s ease-in-out infinite alternate;display:none}
+body.festas .xmas-tree{display:block}
+@keyframes xmasTreeGlow{from{filter:drop-shadow(0 0 6px rgba(93,255,143,.5))}to{filter:drop-shadow(0 0 22px rgba(255,210,77,.9))}}
+.xmas-sleigh{position:fixed;top:52px;left:-180px;z-index:245;font-size:2rem;pointer-events:none;display:none;white-space:nowrap}
+body.festas .xmas-sleigh{display:block;animation:xmasFly 26s linear infinite}
+@keyframes xmasFly{0%{transform:translateX(0) translateY(0)}25%{transform:translateX(32vw) translateY(-14px)}50%{transform:translateX(58vw) translateY(8px)}75%{transform:translateX(84vw) translateY(-10px)}100%{transform:translateX(calc(100vw + 200px)) translateY(0)}}
+.xmas-ornaments{position:fixed;top:0;bottom:0;width:44px;z-index:244;pointer-events:none;display:none}
+body.festas .xmas-ornaments{display:block}
+.xmas-ornaments.left{left:2px}.xmas-ornaments.right{right:2px}
+.xmas-ornaments i{position:absolute;left:50%;font-style:normal;font-size:1.25rem;transform-origin:top center;animation:xmasSwing 3s ease-in-out infinite}
+.xmas-ornaments i::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:64px;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.45))}
+@keyframes xmasSwing{0%,100%{transform:translateX(-50%) rotate(-7deg)}50%{transform:translateX(-50%) rotate(7deg)}}
+body.festas footer{position:relative}
+body.festas footer::before{content:"❄ 🎄 ❄ 🎁 ❄ ⭐ ❄ 🦌 ❄ 🎅 ❄";display:block;text-align:center;font-size:1.2rem;letter-spacing:.5em;padding:14px 0 4px}
+body.festas .play-btn{box-shadow:0 0 0 5px rgba(200,30,58,.5),0 0 30px rgba(255,210,77,.55)}
+body.festas .memory img,body.festas .match-banner img{outline:3px solid rgba(255,210,77,.55);outline-offset:5px}
+@media(max-width:640px){.xmas-tree{font-size:2.4rem;left:8px}.xmas-ornaments{display:none!important}body.festas .member .ava::after{font-size:1.35rem;top:-19px}}
+@media(prefers-reduced-motion:reduce){.xmas-sleigh,.xmas-tree,body.festas .member::before{animation:none}}

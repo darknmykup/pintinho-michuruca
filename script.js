@@ -328,3 +328,21 @@ seek.addEventListener("input", function(){
     ctx.fill(); requestAnimationFrame(snow);
   })(0);
 })();
+
+/* ===== NATAL EXTRA (temporário): árvore, trenó e enfeites pendurados ===== */
+(function(){
+  if(!document.body.classList.contains("festas")) return;
+  var tree=document.createElement("div"); tree.className="xmas-tree"; tree.setAttribute("aria-hidden","true"); tree.textContent="🎄"; document.body.appendChild(tree);
+  var sleigh=document.createElement("div"); sleigh.className="xmas-sleigh"; sleigh.setAttribute("aria-hidden","true"); sleigh.textContent="🦌🦌🛷🎅"; document.body.appendChild(sleigh);
+  ["left","right"].forEach(function(side){
+    var col=document.createElement("div"); col.className="xmas-ornaments "+side; col.setAttribute("aria-hidden","true");
+    var icons=["🔴","⭐","🟢","🔔","🟡","🍬","🔵","🎀"];
+    icons.forEach(function(ic,i){ var el=document.createElement("i"); el.textContent=ic; el.style.top=(90+i*118)+"px"; el.style.animationDelay=(i*.35)+"s"; col.appendChild(el); });
+    document.body.appendChild(col);
+  });
+  /* letreiro natalino */
+  var track=document.getElementById("marquee-track");
+  if(track && track.textContent.indexOf("Feliz Natal")===-1){
+    track.innerHTML += "<span> 🎄 Feliz Natal ❄ Feliz Ano Novo 🎆 </span>".repeat(4);
+  }
+})();
