@@ -1671,3 +1671,9 @@ body.festas .play-btn{box-shadow:0 0 0 5px rgba(200,30,58,.5),0 0 30px rgba(255,
 body.festas .memory img,body.festas .match-banner img{outline:3px solid rgba(255,210,77,.55);outline-offset:5px}
 @media(max-width:640px){.xmas-tree{font-size:2.4rem;left:8px}.xmas-ornaments{display:none!important}body.festas .member .ava::after{font-size:1.35rem;top:-19px}}
 @media(prefers-reduced-motion:reduce){.xmas-sleigh,.xmas-tree,body.festas .member::before{animation:none}}
+
+
+/* GPO privados — ícone com foto e código em destaque */
+.card .icon-img{background:none;padding:0;overflow:hidden}
+.card .icon-img img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+.card .gpo-code{font-size:1.15rem;font-weight:700;letter-spacing:.14em;color:var(--ink);background:rgba(56,182,255,.12);border:1px dashed rgba(56,182,255,.55);border-radius:12px;padding:10px 14px;display:inline-block}
